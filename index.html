@@ -905,6 +905,84 @@ nav .nav-cta, .btn-primary, .btn-full { min-height: 44px; display: inline-flex; 
 .pricing-amount { font-size:1.5rem; font-weight:400; }
 .price-inline { font-size:.95em; font-weight:400; }
 .pricing-currency { font-size:.75rem; font-weight:400; }
+
+/* December 17: compact, accessible buyer journey; existing brand and offer intact. */
+:root{--muted:#c4d0df}
+html{scroll-padding-top:82px}
+body{font-size:16px;line-height:1.55;overflow-wrap:break-word}
+nav[aria-label="Main navigation"]{position:sticky;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,3vw,44px);top:0;z-index:100}
+nav .nav-logo.logo-card{width:clamp(150px,19vw,232px);max-width:100%;flex-shrink:0}
+nav .nav-links{display:flex;width:auto;gap:clamp(12px,1.6vw,24px);justify-content:center;align-items:center;flex-wrap:wrap}
+nav .nav-links a{font-size:14px;line-height:1.3;letter-spacing:0;text-transform:none;min-height:44px;display:flex;align-items:center}
+nav .nav-cta{font-size:14px;line-height:1.2;text-transform:none;letter-spacing:0;white-space:nowrap;max-width:none;padding:10px 16px;border-radius:6px;text-align:center;flex-shrink:0}
+.mobile-nav{display:none}
+.hero{padding:clamp(28px,4vw,52px) clamp(16px,4vw,56px);min-height:auto}
+.hero-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,.75fr);gap:clamp(22px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(30px,3.6vw,52px);line-height:1.13;letter-spacing:-.025em;margin:0 0 16px}
+.hero .brand-promise{font-size:16px!important;margin-bottom:14px!important}
+.hero-sub{font-size:17px;line-height:1.6;margin-bottom:16px}
+.hero .offer-line{color:var(--white);font-size:15px!important;margin-bottom:16px;line-height:1.5}
+.hero-actions{gap:10px;align-items:stretch}
+.btn-primary,.btn-ghost,.btn-full{font-size:15px;text-transform:none;letter-spacing:0;border-radius:6px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:12px 18px}
+.hero .person-intro{font-size:15px;margin:12px 0}
+.hero .founder-summary{margin-top:16px;border-top:1px solid #3b506c;padding-top:10px}
+.founder-summary>summary{color:var(--gold-light);font-size:15px;font-weight:500;cursor:pointer;padding:8px 0}
+.founder-summary #founder-story{margin:12px 0 0!important}
+.founder-card{width:100%;max-width:360px;justify-self:center}
+.founder-caption{font-size:15px;padding:14px 16px}
+section,.cta-section{padding:clamp(30px,4vw,54px) clamp(16px,4vw,56px)}
+.section-title{font-size:clamp(26px,3vw,40px);line-height:1.18;margin-bottom:12px}
+.section-sub,.step-body,.about-body p,.problem-body,.pricing-note,.faq p,.deliverable-text,.deliverable-text span{font-size:16px;line-height:1.55;font-weight:400}
+.section-label-text,.step-week{font-size:13px;letter-spacing:.06em}
+.steps-grid{margin-top:20px;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.step-card{padding:18px;border-radius:8px;min-width:0}
+.step-title{font-size:20px;line-height:1.25}
+.offer-grid{gap:18px}.deliverables-grid{gap:10px}.deliverable-item{min-height:0;padding:14px;border-radius:8px}.pricing-card{border-radius:8px}
+.pricing-name,.pricing-range,.pricing-currency{font-size:14px;line-height:1.3}
+.pricing-note{text-align:left;font-style:normal}.pricing-header,.pricing-body{padding:18px}
+.faq details{padding:12px 0}.faq summary{font-size:17px;min-height:44px;display:list-item}
+.faq details .section-inner{padding:0}
+.cta-sub{font-size:16px;line-height:1.6}
+section[id],details[id],#pricing{scroll-margin-top:12px}
+footer{padding:24px clamp(16px,4vw,56px)}.footer-copy{font-size:14px}
+@media(max-width:1100px){
+ nav[aria-label="Main navigation"]{gap:10px}
+ nav .nav-links{display:none}
+ .mobile-nav{display:block;position:relative;margin-left:auto}
+ .mobile-nav>summary{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:9px 12px;color:var(--white);border:1px solid #536b85;border-radius:6px;cursor:pointer;list-style:none;font-size:14px;white-space:nowrap}
+ .mobile-nav>summary::-webkit-details-marker{display:none}
+ .mobile-nav>summary:after{content:'+';color:var(--gold)}
+ .mobile-nav[open]>summary:after{content:'−'}
+ .mobile-nav .menu-panel{position:absolute;right:0;top:52px;width:min(250px,80vw);max-height:70dvh;overflow:auto;background:#112240;padding:7px;border:1px solid #536b85;border-radius:8px;box-shadow:0 8px 26px #0007}
+ .mobile-nav .menu-panel a{display:block;padding:12px;color:var(--white);text-decoration:none;font-size:16px;border-radius:5px}
+ .mobile-nav .menu-panel a:hover{background:#1e3a5f}
+ .hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr)}
+ .steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:690px){
+ html{scroll-padding-top:72px}
+ nav[aria-label="Main navigation"]{padding:9px 12px;gap:8px}
+ nav .nav-logo.logo-card{width:clamp(112px,36vw,174px);max-width:100%}
+ nav .nav-cta{font-size:13px;white-space:normal!important;max-width:113px;min-height:44px;padding:7px 9px}
+ .mobile-nav>summary{font-size:13px;padding:6px 8px}
+ .hero{padding:28px 16px 32px}
+ .hero-grid,.offer-grid,.steps-grid,.deliverables-grid,.faq .problem-grid{grid-template-columns: minmax(0,1fr)}
+ .hero h1{font-size:clamp(28px,7.6vw,38px)}
+ .hero-sub{font-size:16px}.hero .brand-promise{font-size:14px!important}
+ .hero-actions{flex-direction:column}
+ .hero-actions>a{width:100%;min-height:48px}
+ .founder-card{display:grid;grid-template-columns:94px minmax(0,1fr);max-width:100%;align-items:center;border-radius:8px}
+ .founder-card .founder-portrait{height:100%;min-height:94px;aspect-ratio:auto;object-fit:cover}
+ .founder-caption{padding:10px 12px;font-size:14px;line-height:1.4}
+ .founder-caption .inline-link{display:inline-block;padding-top:4px}
+ .section-title{font-size:28px}
+ .step-card,.deliverable-item{padding:15px}
+ .faq details .section-title{font-size:22px}
+ .supporting-resources{padding:16px}
+ .footer-logo.logo-card{width:180px}
+}
+@media(max-width:370px){nav[aria-label="Main navigation"]{gap:5px;padding:8px}nav .nav-logo.logo-card{width:108px}.mobile-nav>summary{padding:7px 6px}.hero h1{font-size:29px}}
+
 </style>
 
 <link href="https://veriscopeflowsystems.com/" rel="canonical"/>
@@ -918,25 +996,25 @@ nav .nav-cta, .btn-primary, .btn-full { min-height: 44px; display: inline-flex; 
 <a class="skip-link" href="#main">Skip to content</a>
 <nav aria-label="Main navigation">
 <a aria-label="Veriscope Flow Systems home" class="nav-logo logo-card" href="#"><span class="logo-window"><img alt="Veriscope Flow Systems" width="3000" height="800" decoding="async" src="assets/Veriscope_Logo_White_Transparent.png" /></span></a>
-<ul class="nav-links"><li><a href="#how">The service</a></li><li><a href="#specializations">Specializations</a></li><li><a href="#about">Christopher</a></li><li><a href="#questions">Questions</a></li></ul>
-<a class="nav-cta" href="https://calendly.com/cfowler-itexec/30min" rel="noopener noreferrer" target="_blank">Book a free 30 minute consultation</a>
+<ul class="nav-links"><li><a href="#how">The review</a></li><li><a href="#deliverables">Deliverables &amp; pricing</a></li><li><a href="#specializations">Specializations</a></li><li><a href="#about">Christopher</a></li><li><a href="#questions">Questions</a></li></ul><details class="mobile-nav"><summary>Menu</summary><div class="menu-panel"><a href="#how">The review</a><a href="#deliverables">Deliverables &amp; pricing</a><a href="#specializations">Specializations</a><a href="#about">Christopher</a><a href="#questions">Questions</a><a href="/discovery/">Discovery intake</a></div></details>
+<a class="nav-cta" href="https://calendly.com/cfowler-itexec/30min" rel="noopener noreferrer" target="_blank" aria-label="Book a free 30 minute consultation">Book consultation</a>
 </nav>
 <main id="main">
 <section class="hero"><div class="hero-grid"><div>
 <p class="brand-promise" style="font-size:1.15rem;line-height:1.6;color:var(--gold-light);margin-bottom:1.25rem;max-width:590px">Independent project reviews and decision advisory</p>
 <h1>Tech leaders, have you ever watched a critical project start to buckle under pressure?</h1>
 <p class="hero-sub">I have a solution for you. I developed a 30 day review to help tech leaders with stalled AI or cybersecurity initiatives decide whether to proceed, correct course, or stop.</p>
-<div id="founder-story" role="region" aria-labelledby="founder-story-title" style="margin:0 0 1.5rem;">
+
+<p class="hero-sub offer-line"><strong>30 Day Initiative Decision Review</strong> · One initiative · Starting at 5870</p>
+<div class="hero-actions"><a class="btn-primary" href="https://calendly.com/cfowler-itexec/30min" rel="noopener noreferrer" target="_blank">Book a free 30 minute consultation</a><a class="btn-ghost" href="/discovery/">Start discovery intake</a></div><p class="person-intro"><a class="inline-link" href="#how">Explore the review and deliverables</a></p>
+<p class="person-intro">If that’s your team right now, book a free 30 minute consultation with me this week, and I’ll show you where your project is most at risk.</p>
+<details class="founder-summary"><summary>Why I built this system</summary><div id="founder-story" role="region" aria-labelledby="founder-story-title" style="margin:0 0 1.5rem;">
     <h2 id="founder-story-title" style="font-size:1.15rem;margin:0 0 .65rem;">Why I Built This System</h2>
     <figure class="hero-story">
       <blockquote><p>As someone who was a first responder trained to save lives under pressure, I know the value of a system you can trust. I brought that same discipline into my work managing technology projects and programs.</p></blockquote>
     </figure>
     <p class="section-sub" style="font-size:.9rem;margin:0;">Christopher Fowler, founder of Veriscope Flow Systems and a former Emergency Medical Technician (EMT), brings a disciplined, systems based approach to technology project delivery.</p>
-</div>
-<p class="hero-sub" style="font-size:.95rem"><strong>30 Day Initiative Decision Review</strong> · One initiative · Starting at 5870</p>
-<div class="hero-actions"><a class="btn-primary" href="https://calendly.com/cfowler-itexec/30min" rel="noopener noreferrer" target="_blank">Book a free 30 minute consultation</a><a class="btn-ghost" href="#how">Explore the review</a></div>
-<p class="person-intro">If that’s your team right now, book a free 30 minute consultation with me this week, and I’ll show you where your project is most at risk.</p>
-</div><aside aria-label="Meet Christopher" class="founder-card"><img alt="Christopher L. Fowler Sr., founder of Veriscope Flow Systems" class="founder-portrait" decoding="async" fetchpriority="high" height="1254" loading="eager" src="assets/christopher-fowler-portrait.jpg" width="1254"/><div class="founder-caption"><strong>Christopher L. Fowler Sr., MBA, PMP</strong><span>Founder, Veriscope Flow Systems LLC</span><a class="inline-link" href="#about">15 years in technology delivery &amp; project leadership</a></div></aside></div></section>
+</div></details></div><aside aria-label="Meet Christopher" class="founder-card"><img alt="Christopher L. Fowler Sr., founder of Veriscope Flow Systems" class="founder-portrait" decoding="async" fetchpriority="high" height="1254" loading="eager" src="assets/christopher-fowler-portrait.jpg" width="1254"/><div class="founder-caption"><strong>Christopher L. Fowler Sr., MBA, PMP</strong><span>Founder, Veriscope Flow Systems LLC</span><a class="inline-link" href="#about">15 years in technology delivery &amp; project leadership</a></div></aside></div></section>
 <section class="problem" id="how"><div class="section-inner"><div class="section-label"><span class="section-label-text">When a focused review makes sense</span></div><h2 class="section-title">30 Day Initiative Decision Review</h2><p class="section-sub" style="margin-top:1rem">Within 30 days after agreed readiness, receive a recommendation to proceed, correct course, or stop. If evidence cannot support one, receive documented gaps and implications under an exception agreed before signing.</p><p class="section-sub fit-summary">For business, technology, and Cybersecurity leaders preparing to roll out AI, expand a pilot, or resolve a security concern that is holding up an initiative.</p>
 <div class="steps-grid"><div class="step-card"><div class="step-week">Week 1</div><h3 class="step-title">Find the risks.</h3><p class="step-body">Compare approved records and updates. Receive a Program Risk Brief with urgent decisions and evidence gaps.</p></div><div class="step-card"><div class="step-week">Weeks 2–3</div><h3 class="step-title">Check the facts.</h3><p class="step-body">Reconcile conflicting evidence, clarify ownership gaps, and document decision conditions.</p></div><div class="step-card"><div class="step-week">By Day 30</div><h3 class="step-title">Choose the next step.</h3><p class="step-body">Receive six outputs and editable files, plus one 60-minute briefing. Client postponements use an agreed new date and do not defer output payment.</p></div></div><p class="section-sub" style="margin-top:1.25rem"><strong>Method &amp; evidence: </strong>AI compares client-approved records only with written tool and data authorization. Material findings are founder-verified. Fictional sample available.</p><p class="pricing-note">The 30 days starts after payment and agreed records, access, people, and review dates are ready. Schedule or scope changes require written agreement; expanded scope is quoted separately.</p></div></section>
 <section class="how-it-works" id="specializations" aria-labelledby="specializations-title"><div class="section-inner">
@@ -990,7 +1068,7 @@ nav .nav-cta, .btn-primary, .btn-full { min-height: 44px; display: inline-flex; 
 <div class="about-body"><p><strong>Find the point where progress stops.</strong> Which decision is waiting? What evidence is missing? Who owns the next action?</p><p><strong>Make the consequence visible.</strong> Identify the time, cost, or business outcome affected by the delay.</p><p><strong>Give leadership a clear next move.</strong> Bring the facts and responsible people together so a decision can be made.</p></div></div></div></details><details id="diagnostic"><summary>How should I prepare for a conversation?</summary><div class="section-inner"><div class="section-label"><span class="section-label-text">Start with five questions</span></div><h2 class="section-title">What needs to be clear<br/>before you decide?</h2><p class="section-sub">Use these five questions to prepare for a conversation. An unclear answer gives us a place to start.</p>
 <ol class="diagnostic-list"><li>What AI rollout or Cybersecurity decision is your team facing?</li><li>Who owns the next action, and when is it due?</li><li>Which decision is waiting, and who can make it?</li><li>What has Cybersecurity verified, and what evidence is still missing?</li><li>What will another month of delay cost the business?</li></ol>
 <p class="section-sub">Bring one example to a Free 30 minute consultation with Christopher. Discuss where your Cyber Security or AI initiative stands, the decisions ahead, and whether our 30 day review is a fit. You can describe the situation without sharing private project records.</p><div class="hero-actions" style="margin-top:2rem"><a class="btn-primary" href="https://calendly.com/cfowler-itexec/30min" rel="noopener noreferrer" target="_blank">Book a free 30 minute consultation</a></div><p class="person-intro">If there is a fit, the next step is a short offer with clear scope and a confirmed fee.</p></div></details><details id="payment-terms"><summary>When is payment due?</summary><p>The fixed fee and payment schedule are set in the signed agreement. The leadership briefing and agreed factual corrections are included.</p></details><details id="briefing"><summary>What if the briefing is postponed?</summary><p>One 60-minute briefing is included. Client postponements use an agreed new date and do not defer output payment.</p></details><details id="corrections"><summary>What factual corrections are included?</summary><p>One factual correction round: submit within 5 business days of output delivery; response within 5 business days. Briefing and corrections remain included and do not defer payment. Signed SOW governs.</p></details></div></div></section>
-<section class="cta-section" id="cta"><div class="section-inner"><h2 class="cta-title">See where your project is most at risk</h2><p class="cta-sub">If that’s your team right now, book a free 30 minute consultation with me this week, and I’ll show you where your project is most at risk.</p><a class="btn-primary" href="https://calendly.com/cfowler-itexec/30min" rel="noopener noreferrer" target="_blank">Book a free 30 minute consultation</a><p class="cta-note">If that’s your team right now, book a free 30 minute consultation with me this week, and I’ll show you where your project is most at risk.</p></div></section>
+<section class="cta-section" id="cta"><div class="section-inner"><h2 class="cta-title">See where your project is most at risk</h2><p class="cta-sub">If that’s your team right now, book a free 30 minute consultation with me this week, and I’ll show you where your project is most at risk.</p><a class="btn-primary" href="https://calendly.com/cfowler-itexec/30min" rel="noopener noreferrer" target="_blank">Book a free 30 minute consultation</a></div></section>
 <details class="supporting-resources"><summary>Additional resources: AI news and learning</summary>
 <!-- AI NEWS START -->
 <section aria-labelledby="ai-news-title" id="ai-news"><div class="section-inner">
@@ -1003,6 +1081,7 @@ nav .nav-cta, .btn-primary, .btn-full { min-height: 44px; display: inline-flex; 
 <!-- AI NEWS END -->
 </details>
 </main><footer><a aria-label="Veriscope Flow Systems home" class="footer-logo logo-card" href="#"><span class="logo-window"><img alt="Veriscope Flow Systems" width="3000" height="800" decoding="async" loading="lazy" src="assets/Veriscope_Logo_White_Transparent.png" /></span></a><div class="footer-copy">© 2026 Veriscope Flow Systems LLC. All rights reserved.</div></footer>
+<script>document.querySelectorAll(".mobile-nav .menu-panel a").forEach(a=>a.addEventListener("click",()=>a.closest("details").open=false));document.addEventListener("keydown",e=>{if(e.key==="Escape"){const d=document.querySelector(".mobile-nav[open]");if(d){d.open=false;d.querySelector("summary").focus();}}});</script>
 </body></html>
 
 
