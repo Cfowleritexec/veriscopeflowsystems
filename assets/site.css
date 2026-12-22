@@ -181,9 +181,9 @@ a.card:hover .go{text-decoration:underline}
   .card{padding:18px}
   .hero .lead,.lead{font-size:16px}
   .hero .actions .btn{width:100%}
-  .founder-card{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;max-width:none}
-  .founder-card img{height:100%;aspect-ratio:auto;min-height:112px}
-  .founder-caption{padding:12px 14px}
+  .founder-card{display:grid;grid-template-columns:clamp(104px,36vw,200px) minmax(0,1fr);gap:16px;align-items:center;max-width:none;padding:12px}
+  .founder-card img{border-radius:6px}
+  .founder-caption{padding:0}
   .steps,.steps.class-plan{grid-template-columns:minmax(0,1fr);gap:0;margin-top:24px}
   .steps li{padding:0 0 24px 28px;border-top:0;border-left:2px solid var(--line)}
   .steps li:last-child{padding-bottom:0}
