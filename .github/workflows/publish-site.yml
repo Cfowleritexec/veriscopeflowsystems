@@ -21,11 +21,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Refresh dated AI headlines
+        # A news feed outage must not block publishing; the headlines saved in the repo are used instead.
+        continue-on-error: true
         run: python3 build_news.py
       - name: Prepare public website
         run: |
           mkdir _site
-          cp index.html news.css CNAME FIS_Landing_Page.html _site/
+          cp index.html 404.html robots.txt sitemap.xml news.css CNAME FIS_Landing_Page.html _site/
           cp -R assets discovery ai-solutions education _site/
       - uses: actions/upload-pages-artifact@v4
         with:
