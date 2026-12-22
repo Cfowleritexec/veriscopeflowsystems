@@ -7,7 +7,12 @@
 
   function shrink() {
     var device = Math.min(screen.width, window.outerWidth || screen.width);
-    if (!navigator.maxTouchPoints || !device || screen.width > 1000) return 1;
+    if (!navigator.maxTouchPoints || !device) return 1;
+    // Some browsers also report a desktop-sized screen. A tall, narrow page this wide on a
+    // touch device is still a phone, so treat it as a typical 400px phone.
+    var shape = window.innerHeight / window.innerWidth;
+    if (device > 900 && root.clientWidth > 900 && shape > 1.75) return root.clientWidth / 400;
+    if (screen.width > 1000) return 1;
     var visible = window.visualViewport ? window.visualViewport.scale : 1;
     var ratio = Math.max(root.clientWidth / device, visible < 1 ? 1 / visible : 1);
     return ratio > 1.1 ? ratio : 1;
@@ -31,6 +36,7 @@
     var ratio = shrink();
     if (Math.abs(ratio - current) < 0.02) return;
     current = ratio;
+    root.style.setProperty('--page-zoom', ratio);
     var width = root.clientWidth / ratio;
     root.style.zoom = ratio === 1 ? '' : ratio;
     if (ratio === 1) root.style.removeProperty('--vw');
@@ -42,6 +48,8 @@
 
   collect();
   fit();
+  document.addEventListener('DOMContentLoaded', fit);
   window.addEventListener('load', fit);
+  window.addEventListener('pageshow', fit);
   window.addEventListener('resize', fit);
 })();
