@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="../assets/fit.js?v=2"></script>
 <script src="../assets/site.js" defer></script>
-<script src="../assets/signup.js" defer></script>
+<script src="../assets/signup.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -110,6 +110,8 @@
 <div class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
 <label>Your name<input type="text" name="person" required autocomplete="name" maxlength="100" data-error="Please enter your name."></label>
 <label>Email address<input type="email" name="email" required autocomplete="email" maxlength="200" data-error="Please enter a valid email address."></label>
+<label>Mobile number (optional)<input type="tel" name="mobile" autocomplete="tel" maxlength="20" pattern="\+?[\d\s\(\)\.\-]{7,20}" data-optional data-error="Please enter a valid mobile number, or leave it blank and uncheck the text box."></label>
+<label class="check"><input type="checkbox" name="sms_consent"><span>Yes, Veriscope Flow Systems may text me about this class, up to 4 messages. Message and data rates may apply. Reply STOP to opt out. Texts are optional and not required to sign up or buy anything.</span></label>
 <label>What would you like AI to help with? (optional)<input type="text" name="idea" maxlength="240"></label>
 <label>How did you hear about this class? (optional)<select name="heard_from"><option value="">Choose one</option><option value="linkedin">LinkedIn</option><option value="facebook">Facebook</option><option value="video">A video</option><option value="friend">A friend</option><option value="other">Other</option></select></label>
 <fieldset><legend>Check any that apply (optional)</legend>

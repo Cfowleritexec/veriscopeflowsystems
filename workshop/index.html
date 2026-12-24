@@ -28,7 +28,7 @@
 <script src="../assets/fit.js?v=2"></script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/workshop-date.js" defer></script>
-<script src="../assets/signup.js" defer></script>
+<script src="../assets/signup.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -54,6 +54,8 @@
 <div class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
 <label>First name<input type="text" name="person" required autocomplete="given-name" maxlength="60" data-error="Please enter your first name."></label>
 <label>Email address<input type="email" name="email" required autocomplete="email" maxlength="200" data-error="Please enter a valid email address."></label>
+<label>Mobile number (optional)<input type="tel" name="mobile" autocomplete="tel" maxlength="20" pattern="\+?[\d\s\(\)\.\-]{7,20}" data-optional data-error="Please enter a valid mobile number, or leave it blank and uncheck the text box."></label>
+<label class="check"><input type="checkbox" name="sms_consent"><span>Yes, Veriscope Flow Systems may text me about this workshop, up to 4 messages. Message and data rates may apply. Reply STOP to opt out. Texts are optional and not required to sign up or buy anything.</span></label>
 <label>How much have you used AI?<select name="ai_level" required data-error="Please choose how much you have used AI."><option value="">Choose one</option><option value="never">Never</option><option value="once">Tried it once or twice</option><option value="sometimes">I use it sometimes</option></select></label>
 <label>What would you most like AI to help with?<select name="goal" required data-error="Please choose what you would like help with."><option value="">Choose one</option><option value="resume">Resume or job search</option><option value="linkedin">LinkedIn profile</option><option value="email">Email and inbox</option><option value="everyday">Everyday tasks</option><option value="unsure">Not sure yet</option></select></label>
 <label>Which phone do you use?<select name="phone_type" required data-error="Please choose your phone type."><option value="">Choose one</option><option value="iphone">iPhone</option><option value="android">Android</option><option value="unsure">Not sure</option></select></label>

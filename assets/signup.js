@@ -55,8 +55,10 @@
     if (button.disabled) return;
     say('', '');
     var bad = null;
-    form.querySelectorAll('[required]').forEach(function (el) {
-      var ok = el.value.trim() !== '' && el.checkValidity();
+    form.querySelectorAll('[required],[data-optional]').forEach(function (el) {
+      var filled = el.value.trim() !== '';
+      var ok = (filled || !el.required) && el.checkValidity();
+      if (el.name === 'mobile' && !filled && form.sms_consent.checked) ok = false;
       if (ok) el.removeAttribute('aria-invalid'); else el.setAttribute('aria-invalid', 'true');
       if (!ok && !bad) bad = el;
     });
