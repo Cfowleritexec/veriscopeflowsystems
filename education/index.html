@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Veriscope">
 <link rel="preload" href="../assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=6">
+<link rel="stylesheet" href="../assets/site.css?v=7">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Veriscope Flow Systems">
 <meta property="og:title" content="AI for Beginners | Veriscope Flow Systems">
@@ -27,13 +27,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="../assets/fit.js?v=2"></script>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/signup.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <a class="site-logo" href="../"><img src="../assets/veriscope-logo-white-520.webp" width="520" height="100" alt="Veriscope Flow Systems home"></a>
 <nav aria-label="Main navigation" class="nav-wide"><ul class="nav-links"><li><a href="../#how">Decision Review</a></li><li><a href="../ai-solutions/">AI for Business</a></li><li><a href="../education/" aria-current="page">AI Education</a></li><li><a href="../#about">About Christopher</a></li><li><a href="#questions">Questions</a></li></ul></nav>
-<a class="btn small" href="#price">Class details</a>
+<a class="btn small" href="#join">Join the list</a>
 <details class="mobile-nav"><summary>Menu</summary><nav class="menu-panel" aria-label="Phone navigation"><a href="../#how">Decision Review</a><a href="../ai-solutions/">AI for Business</a><a href="../education/" aria-current="page">AI Education</a><a href="../#about">About Christopher</a><a href="#questions">Questions</a></nav></details>
 </header>
 <main id="main">
@@ -43,8 +44,8 @@
 <h1>AI for Beginners</h1>
 <p class="lead">Never used AI? Start at the very beginning. In one friendly 90-minute live class, you’ll put ChatGPT or Claude on your phone and learn to use it for everyday things like your resume, your LinkedIn profile, and your inbox.</p>
 <dl class="facts"><dt>When</dt><dd>Wednesday, January 13, 2027, 6:30 to 8 p.m. Pacific (9:30 to 11 p.m. Eastern)</dd><dt>Where</dt><dd>Live on Zoom</dd><dt>Price</dt><dd>$98.70 per seat, 5 seats</dd></dl>
-<div class="actions"><a class="btn" href="#what-we-do">See what you’ll learn</a><a class="btn ghost" href="#free-resources">Start free today</a></div>
-<p class="note" id="reserve">Registration is not open yet.</p>
+<div class="actions"><a class="btn" href="#join">Join the free interest list</a><a class="btn ghost" href="#what-we-do">See what you’ll learn</a></div>
+<p class="note" id="reserve">Registration and payment are not open yet. Want to try AI first? <a href="../workshop/">Join our free 30-minute workshop</a>.</p>
 </div>
 <aside class="founder-card" aria-label="Your instructor">
 <img src="../assets/christopher-fowler-portrait-800.webp" srcset="../assets/christopher-fowler-portrait-400.webp 400w, ../assets/christopher-fowler-portrait-800.webp 800w" sizes="(max-width:760px) 36vw, 370px" width="800" height="800" fetchpriority="high" alt="Christopher L. Fowler Sr.">
@@ -92,7 +93,7 @@
 
 <section class="band-navy" id="price" aria-labelledby="price-title"><div class="section-inner">
 <h2 id="price-title">$98.70 per seat, 5 seats</h2>
-<p class="lead">The class is small so everyone gets help. Registration is not open yet. This refund policy will apply to every registration.</p>
+<p class="lead">The class is small so everyone gets help. Registration and payment are not open yet. This refund policy will apply to every registration.</p>
 <table class="policy-table" id="refunds"><thead><tr><th scope="col">If this happens</th><th scope="col">You get</th></tr></thead><tbody>
 <tr><td>You cancel 48 hours or more before class (by 6:30 p.m. Pacific on Monday, January 11, 2027)</td><td>A full refund</td></tr>
 <tr><td>You cancel within 48 hours of class</td><td>No refund, but one transfer to a future class if a seat is open</td></tr>
@@ -100,6 +101,24 @@
 <tr><td>Veriscope cancels or reschedules</td><td>Your choice of a full refund or a transfer</td></tr>
 <tr><td>Veriscope has a technical problem that stops the class</td><td>Your choice of a full refund or a free reschedule</td></tr>
 </tbody></table>
+</div></section>
+
+<section class="band-slate" id="join" aria-labelledby="join-title"><div class="section-inner">
+<h2 id="join-title">Join the free interest list</h2>
+<p class="lead">We’ll email you when registration opens. Joining is free. It doesn’t reserve a seat, and no payment is due.</p>
+<form class="signup narrow" action="https://veriscope-command-center-staging.snowy-credit-f346.workers.dev/api/intake" method="post" novalidate data-thanks="Thank you. You’re on the interest list, and Christopher will email you when registration opens. No payment is due and no seat is reserved yet.">
+<div class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
+<label>Your name<input type="text" name="person" required autocomplete="name" maxlength="100" data-error="Please enter your name."></label>
+<label>Email address<input type="email" name="email" required autocomplete="email" maxlength="200" data-error="Please enter a valid email address."></label>
+<label>What would you like AI to help with? (optional)<input type="text" name="idea" maxlength="240"></label>
+<label>How did you hear about this class? (optional)<select name="heard_from"><option value="">Choose one</option><option value="linkedin">LinkedIn</option><option value="facebook">Facebook</option><option value="video">A video</option><option value="friend">A friend</option><option value="other">Other</option></select></label>
+<fieldset><legend>Check any that apply (optional)</legend>
+<label class="check"><input type="checkbox" name="seat_alert"><span>Tell me if a seat opens up after the class fills.</span></label>
+<label class="check"><input type="checkbox" name="coach"><span>Send me private coaching information.</span></label></fieldset>
+<small>We use your details only to follow up on this class and any coaching request. We never sell them, and you can ask to be removed anytime. Please leave out private information.</small>
+<button class="btn full" type="submit">Join the interest list</button>
+<p role="status" aria-live="polite"></p>
+</form>
 </div></section>
 
 <section class="band-mid" id="questions" aria-labelledby="faq-title"><div class="section-inner">

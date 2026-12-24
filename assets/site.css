@@ -226,3 +226,33 @@ a.card:hover .go{text-decoration:underline}
 .form-fallback{padding:40px 24px;font-size:var(--intro);text-align:center}
 @media(max-height:480px){.form-page .site-header{padding-block:4px}}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Sign-up forms and the share page */
+.signup-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.signup{display:grid;gap:20px;width:100%;padding:clamp(20px,calc(2.6*var(--vw)),34px);background:var(--white);border-radius:8px;color:var(--navy)}
+.signup.narrow{max-width:640px;margin-top:28px}
+.signup .intro,.signup small{margin-top:-8px;color:#33475f}
+.signup label,.signup legend{font-weight:700}
+.signup fieldset{display:grid;gap:12px;min-width:0;margin:0;padding:0;border:0}
+.signup legend{margin-bottom:8px;padding:0}
+.signup input:not([type=checkbox],[type=radio]),.signup select,.signup textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 12px;border:1px solid #5b7088;border-radius:6px;background:#fff;color:var(--navy);font:400 18px/1.4 'DM Sans',system-ui,sans-serif}
+.signup textarea{min-height:330px;resize:vertical}
+.signup [aria-invalid]{border:2px solid #a32020}
+.signup .check{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.signup .check input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--slate)}
+.signup small{margin-top:0;font-size:var(--small)}
+.signup a{color:var(--slate)}
+.signup .btn{background:var(--slate);border-color:var(--slate);color:var(--white);cursor:pointer;font-family:inherit}
+.signup .btn:hover{background:var(--navy);border-color:var(--navy)}
+.signup .btn.ghost{background:transparent;color:var(--slate);font-weight:700}
+.signup .btn:disabled{opacity:.75;cursor:default}
+.signup :focus-visible{outline-color:var(--slate)}
+.signup [role=status]:empty{display:none}
+.signup [role=status]{padding:14px;border-radius:6px;background:#e3f4ea;color:#0f4d30}
+.signup [role=status].err{background:#fbe6e6;color:#7d1616}
+.signup .trap{position:absolute;left:-10000px}
+.share-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.share-buttons #copy:has(+[hidden]){grid-column:1/-1}
+.share-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+[hidden]{display:none!important}
+@media(max-width:760px){.signup-grid,.share-pair{grid-template-columns:minmax(0,1fr)}}
