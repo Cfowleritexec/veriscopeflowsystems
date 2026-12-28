@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Veriscope">
 <link rel="preload" href="../assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=8">
+<link rel="stylesheet" href="../assets/site.css?v=9">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Veriscope Flow Systems">
 <meta property="og:title" content="Discovery intake | Veriscope Flow Systems">
@@ -26,17 +26,25 @@
 <meta property="og:image:alt" content="Veriscope Flow Systems, founded by Christopher L. Fowler Sr., MBA, PMP">
 <meta name="twitter:card" content="summary_large_image">
 <script src="../assets/fit.js?v=2"></script>
-<script src="../assets/intake.js" defer></script>
+<script src="../assets/intake.js?v=2" defer></script>
 </head>
 <body class="form-page">
 <header class="site-header">
 <a class="site-logo" href="../"><img src="../assets/veriscope-logo-white-520.webp" width="520" height="100" alt="Veriscope Flow Systems home"></a>
 <a class="header-link" href="../privacy/">Privacy</a>
-<div class="text-size" role="group" aria-label="Text size"><button type="button" id="text-smaller" aria-label="Smaller text">A</button><button type="button" id="text-larger" aria-label="Larger text">A</button></div>
+<div class="text-size" role="group" aria-label="Text size" hidden><button type="button" id="text-smaller" aria-label="Smaller text">A</button><button type="button" id="text-larger" aria-label="Larger text">A</button></div>
 </header>
 <main id="main">
-<h1 class="visually-hidden">Discovery intake</h1>
-<div class="form-frame"><p class="form-fallback">Loading the form. If it does not appear, <a href="https://form.typeform.com/to/XWWmt9W0">open it in Typeform</a>.</p><iframe src="https://form.typeform.com/to/XWWmt9W0" title="Discovery intake form" allow="fullscreen"></iframe></div>
+<div class="form-frame">
+<div class="form-start" id="form-start">
+<h1>A few quick questions</h1>
+<p>It takes about a minute and helps us see if we can help. Please leave out confidential details.</p>
+<button type="button" class="btn" id="start-form" hidden>Start the questions</button>
+<noscript><p><a class="btn" href="https://form.typeform.com/to/XWWmt9W0">Open the questions in Typeform</a></p></noscript>
+<p class="note">Typeform runs this form. It loads only when you start, and it may then set cookies. See our <a href="../privacy/">privacy policy</a>. Rather not use it? <a href="mailto:chris@veriscopeflowsystems.com">Email Christopher</a>.</p>
+</div>
+<p class="form-fallback" hidden>Loading the form. If it does not appear, <a href="https://form.typeform.com/to/XWWmt9W0">open it in Typeform</a>.</p>
+</div>
 </main>
 </body>
 </html>
