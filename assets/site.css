@@ -167,7 +167,14 @@ a.card:hover .go{text-decoration:underline}
 .site-footer ul{display:flex;flex-wrap:wrap;gap:0 24px;list-style:none}
 .site-footer li a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none}
 .site-footer li a:hover{color:var(--white);text-decoration:underline}
+.site-footer .legal-links{flex-basis:100%}
 .site-footer p{flex-basis:100%;color:var(--muted)}
+
+/* Privacy and terms pages */
+.legal h2{margin-top:36px;font-size:24px}
+.legal p:not(.note),.legal li{max-width:74ch;color:var(--muted)}
+.legal p:not(.note){margin-top:12px}
+.header-link{display:inline-flex;align-items:center;min-height:44px;margin-left:auto}
 
 @media(max-width:1100px){
   :root{--text:18px;--small:17px;--intro:20px}
