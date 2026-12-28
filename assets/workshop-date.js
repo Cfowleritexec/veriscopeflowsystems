@@ -2,7 +2,7 @@
 // Use the Pacific start time. Leave it empty ('') to show "Date coming soon". Example:
 //   window.WORKSHOP_START = '2027-02-03T18:00:00-08:00';
 // (-08:00 is winter time. Use -07:00 from mid-March to early November.)
-window.WORKSHOP_START = '2027-01-06T18:00:00-08:00';
+window.WORKSHOP_START = '2027-01-13T18:00:00-08:00';
 
 window.workshopWhen = function () {
   var start = new Date(window.WORKSHOP_START || NaN);
