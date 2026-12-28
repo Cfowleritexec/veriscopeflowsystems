@@ -40,4 +40,19 @@
   window.addEventListener('resize', measure);
   window.addEventListener('load', measure);
   measure();
+
+  // Typeform is not contacted until the visitor presses the button.
+  var start = document.getElementById('start-form');
+  start.hidden = false;
+  start.addEventListener('click', function () {
+    var form = document.createElement('iframe');
+    form.src = 'https://form.typeform.com/to/XWWmt9W0';
+    form.title = 'Discovery intake form';
+    form.allow = 'fullscreen';
+    document.getElementById('form-start').remove();
+    frame.querySelector('.form-fallback').hidden = false;
+    document.querySelector('.text-size').hidden = false;
+    frame.appendChild(form);
+    form.focus();
+  });
 })();
