@@ -1,11 +1,11 @@
 {
-  "id": "/",
+  "id": "/veriscope-website",
   "name": "Veriscope Flow Systems",
   "short_name": "Veriscope",
   "description": "Initiative decision reviews, AI business solutions, and AI education.",
   "start_url": "/",
   "scope": "/",
-  "display": "minimal-ui",
+  "display": "standalone",
   "background_color": "#0a1628",
   "theme_color": "#0a1628",
   "icons": [
