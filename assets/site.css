@@ -277,3 +277,11 @@ a.card:hover .go{text-decoration:underline}
 .steps-banner a:hover{color:var(--white);text-decoration:underline}
 .steps-banner a[aria-current]{background:var(--blue);color:var(--navy);text-decoration:none}
 .steps-banner strong{font-size:calc(var(--intro) + 3px)}
+
+/* Education pages: larger text and buttons at every screen size, and the short story */
+.large-text{--text:18px;--small:17px;--intro:20px}
+.large-text .btn,.large-text .mobile-nav summary{min-height:48px}
+.large-text .notice .actions{margin-top:16px}
+.story{display:grid;gap:14px;max-width:68ch;margin-top:16px}
+.story-label{margin-top:14px;color:var(--blue)}
+@media(max-width:380px){.large-text .site-header .btn.small,.large-text .mobile-nav summary{padding-inline:6px;font-size:16px}}
