@@ -30,7 +30,7 @@
   root.classList.add('motion');
 
   // Pieces below the first screen rise into place once, neighbours one after another.
-  var pieces = document.querySelectorAll('main section:not(.hero) :is(h2,.lead,.card,.path,.price,.photo,.pull,.cost,.pain li,.sheets li,.answers li,.call li,.steps li,.check-list,.signup,.notice,.talks li,.faq), .fork svg');
+  var pieces = document.querySelectorAll('main section:not(.hero) :is(h2,.lead,.card,.path,.price,.photo,.pull,.cost,.pain li,.sheets li,.answers li,.call li,.steps li,.check-list,.signup,.notice,.talks li,.faq,.phone,.story,.seat,.next-steps li), .fork svg');
   var rise = new IntersectionObserver(function (list) {
     list.forEach(function (e) {
       if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
@@ -58,7 +58,51 @@
     queued = false;
     if (window.scrollY < 1400) planes.style.setProperty('--scroll', window.scrollY);
   }
-  if (planes) window.addEventListener('scroll', function () {
-    if (!queued) { queued = true; requestAnimationFrame(drift); }
-  }, { passive: true });
+  // Planes behind photos, the phone and the closing call to action do the same, only while on screen.
+  var near = new Set();
+  function place() {
+    var tall = window.innerHeight;
+    near.forEach(function (el) {
+      var box = el.getBoundingClientRect();
+      if (el.matches('.cta')) {
+        // The planes close in and rest once the closing section is in view.
+        el.style.setProperty('--gap', Math.min(1, Math.max(0, (box.top - tall * 0.25) / (tall * 0.75))).toFixed(3));
+        return;
+      }
+      var d = 1 - 2 * (box.top + box.height) / (tall + box.height);
+      el.style.setProperty('--d', Math.min(1, Math.max(-1, d)).toFixed(3));
+    });
+  }
+  function move() { if (planes) drift(); queued = false; place(); }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(move); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  var layered = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { near[e.isIntersecting ? 'add' : 'delete'](e.target); });
+    queue();
+  }, { rootMargin: '80px' });
+  document.querySelectorAll('.photo,.phone,.cost,.cta').forEach(function (el) { layered.observe(el); });
+
+  // With a mouse, the hero's planes lean a little as the pointer moves.
+  var hero = document.querySelector('.hero');
+  if (planes && hero && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var aim = 0, lean = 0, leaning = false;
+    var ease = function () {
+      lean += (aim - lean) * 0.07;
+      planes.style.setProperty('--lean', lean.toFixed(3));
+      leaning = Math.abs(aim - lean) > 0.004;
+      if (leaning) requestAnimationFrame(ease);
+    };
+    hero.addEventListener('pointermove', function (e) {
+      aim = e.clientX / window.innerWidth * 2 - 1;
+      if (!leaning) { leaning = true; requestAnimationFrame(ease); }
+    }, { passive: true });
+  }
+
+  // The lines to proceed, correct course and stop keep moving for as long as they are on screen.
+  document.querySelectorAll('.fork').forEach(function (el) {
+    new IntersectionObserver(function (list) {
+      el.classList.toggle('live', list[list.length - 1].isIntersecting);
+    }).observe(el);
+  });
 })();

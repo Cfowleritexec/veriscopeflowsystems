@@ -15,7 +15,7 @@
 <link rel="preload" href="../assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=12">
-<link rel="stylesheet" href="../assets/premium.css?v=1">
+<link rel="stylesheet" href="../assets/premium.css?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Veriscope Flow Systems">
 <meta property="og:title" content="Free workshop: get comfortable with AI in 30 minutes">
@@ -28,9 +28,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="../assets/fit.js?v=2"></script>
 <script src="../assets/site.js" defer></script>
-<script src="../assets/motion.js?v=1" defer></script>
+<script src="../assets/motion.js?v=3" defer></script>
 <script src="../assets/workshop-date.js?v=2" defer></script>
-<script src="../assets/signup.js?v=3" defer></script>
+<script src="../assets/signup.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,33 +43,47 @@
 <main id="main">
 <nav class="steps-banner" aria-label="Steps"><a href="../workshop/" aria-current="step"><strong>Free Workshop</strong><span>Step 1</span></a><a href="../education/"><strong>Paid Class</strong><span>Step 2</span></a></nav>
 
-<section class="hero"><div class="planes" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-grid signup-grid"><div>
+<section class="hero"><div class="planes" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hero-grid signup-grid"><div>
 <p class="label">Free live workshop, 30 minutes on Zoom</p>
 <h1>Get comfortable with AI in 30 minutes</h1>
 <p class="lead">Never used ChatGPT or Claude? Watch Christopher set one up on a phone and use it for real, everyday tasks, live and in plain language. Bring your questions.</p>
-<div class="notice" id="when"><strong>Wednesday, January 13, 2027</strong><p>6 to 6:30 p.m. Pacific (9 to 9:30 p.m. Eastern), live on Zoom. Sign-up closes 2 hours before we start.</p></div>
+<div class="ticket" id="when"><div class="leaf" aria-hidden="true"><span data-month>January</span><b>13</b><span data-days></span></div><div class="info"><strong>Wednesday, January 13, 2027</strong><p>6 to 6:30 p.m. Pacific (9 to 9:30 p.m. Eastern), live on Zoom. Sign-up closes 2 hours before we start.</p></div></div>
 <p class="note">Can’t make this date? <a href="../education/#join">Join the free interest list</a>.</p>
 <ul class="check-list"><li>No technical background needed</li><li>Just bring your phone and your curiosity</li><li>Free, and we never ask for payment details to join</li></ul>
 </div>
-<form class="signup" id="join" action="https://veriscope-command-center-staging.snowy-credit-f346.workers.dev/api/intake" method="post" novalidate data-thanks="Thank you. Your spot is saved, and Christopher will email you the details and your Zoom link.">
-<h2>Save my free spot</h2>
-<p class="intro">We’ll email your Zoom link before the workshop.</p>
+<form class="signup" id="join" action="https://veriscope-command-center-staging.snowy-credit-f346.workers.dev/api/intake" method="post" novalidate>
+<div class="signup-head"><h2>Save my free spot</h2>
+<p class="intro">We’ll email your Zoom link before the workshop.</p></div>
 <input type="hidden" name="list" value="free-intro">
 <div class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="website" autocomplete="off" tabindex="-1"></label></div>
 <label>First name (required)<input type="text" name="person" required autocomplete="given-name" maxlength="60" data-error="Please enter your first name."></label>
 <label>Email address (required)<input type="email" name="email" required autocomplete="email" maxlength="200" data-error="Please enter a valid email address."></label>
-<label>How much have you used AI? (optional)<select name="ai_level"><option value="">Choose one</option><option value="never">Never</option><option value="once">Tried it once or twice</option><option value="sometimes">I use it sometimes</option></select></label>
-<label>What would you most like AI to help with? (optional)<select name="goal"><option value="">Choose one</option><option value="resume">Resume or job search</option><option value="linkedin">LinkedIn profile</option><option value="email">Email and inbox</option><option value="everyday">Everyday tasks</option><option value="unsure">Not sure yet</option></select></label>
-<label>Which phone do you use? (optional)<select name="phone_type"><option value="">Choose one</option><option value="iphone">iPhone</option><option value="android">Android</option><option value="unsure">Not sure</option></select></label>
+<details class="optional"><summary>Three quick questions (optional)</summary><div class="inside">
+<label>How much have you used AI?<select name="ai_level"><option value="">Choose one</option><option value="never">Never</option><option value="once">Tried it once or twice</option><option value="sometimes">I use it sometimes</option></select></label>
+<label>What would you most like AI to help with?<select name="goal"><option value="">Choose one</option><option value="resume">Resume or job search</option><option value="linkedin">LinkedIn profile</option><option value="email">Email and inbox</option><option value="everyday">Everyday tasks</option><option value="unsure">Not sure yet</option></select></label>
+<label>Which phone do you use?<select name="phone_type"><option value="">Choose one</option><option value="iphone">iPhone</option><option value="android">Android</option><option value="unsure">Not sure</option></select></label>
+</div></details>
 <button class="btn full" type="submit">Save my free spot</button>
 <p role="status" aria-live="polite"></p>
 <small>We use your details only for this workshop and the related class. We never sell them, and you can ask to be removed anytime. See our <a href="../privacy/">privacy policy</a>.</small>
+<div class="done" hidden><span class="tick" aria-hidden="true"></span><h2 tabindex="-1">Thank you. Your spot is saved.</h2>
+<ol><li>Look for an email from Christopher with your Zoom link. If you don’t see it, check your spam folder.</li><li>Add the workshop to your calendar with a button below.</li><li>Have your phone with you, and bring your questions.</li></ol></div>
 </form>
 </div></section>
 
-<section class="band-light" aria-labelledby="see-title"><div class="section-inner">
-<h2 id="see-title">What you’ll see</h2>
-<ul class="check-list"><li>Which official app to install, and how to spot lookalike fakes</li><li>The same question asked to Google and to AI, and why the answers differ</li><li>A quick resume or email fix, start to finish</li><li>One simple habit for catching details AI made up</li></ul>
+<section class="band-light" aria-labelledby="see-title"><div class="section-inner pain">
+<div><h2 id="see-title">What you’ll see</h2>
+<ul>
+<li><strong>The right app</strong><span>Which official app to install, and how to spot lookalike fakes.</span></li>
+<li><strong>Google or AI?</strong><span>The same question asked to Google and to AI, and why the answers differ.</span></li>
+<li><strong>A real fix</strong><span>A quick resume or email fix, start to finish.</span></li>
+<li><strong>A safe habit</strong><span>One simple habit for catching details AI made up.</span></li>
+</ul></div>
+<figure class="scene"><div class="phone float"><div class="screen">
+<p class="me">Make this email shorter and friendlier: “I am writing to inquire whether my appointment can be moved.”</p>
+<p>“Hi! Could we move my appointment to another day? Thank you!”</p>
+<p class="tip">Before you send it, check it. Did AI add anything you didn’t say?</p>
+</div></div><figcaption>An example of the kind of fix you’ll watch.</figcaption></figure>
 </div></section>
 
 <section class="band-navy" aria-labelledby="fit-title"><div class="section-inner">
@@ -81,13 +95,13 @@
 <div class="notice" style="background:var(--navy-mid)"><strong>What happens at the end</strong><p>The workshop is useful on its own. In the last few minutes, Christopher will describe his paid 90-minute class, <a href="../education/">AI for Beginners</a> ($98.70 per seat, 5 seats), for anyone who wants more help. There’s no obligation to buy.</p></div>
 </div></section>
 
-<section class="band-mid" aria-labelledby="host-title"><div class="section-inner"><div class="founder-card" style="max-width:none;display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding:20px">
-<img src="../assets/christopher-fowler-portrait-400.webp" width="400" height="400" loading="lazy" style="width:180px;border-radius:6px" alt="Christopher L. Fowler Sr.">
-<div style="flex:1 1 260px"><h2 id="host-title">Your host</h2>
-<p style="margin-top:12px"><strong>Christopher L. Fowler Sr., MBA, PMP</strong></p>
-<p style="margin-top:8px">Christopher spent about seven years leading technology projects at the University of Nevada, Las Vegas, where he created a mentorship and internship program for project and program managers. He has also led technology projects in the oil and gas and financial industries. He teaches beginners to ask clear questions and check what AI tells them.</p>
-<p style="margin-top:12px"><a href="mailto:chris@veriscopeflowsystems.com">Email Christopher a question</a><br><a href="https://www.linkedin.com/in/christopher-fowler-sr-5483a47/" target="_blank" rel="noopener">Christopher on LinkedIn</a></p></div>
-</div></div></section>
+<section class="band-light" aria-labelledby="host-title"><div class="section-inner founder">
+<div class="photo"><img src="../assets/christopher-fowler-portrait-800.webp" width="800" height="800" loading="lazy" alt="Christopher L. Fowler Sr."></div>
+<div><h2 id="host-title">Your host</h2>
+<p><strong>Christopher L. Fowler Sr., MBA, PMP</strong></p>
+<p>Christopher spent about seven years leading technology projects at the University of Nevada, Las Vegas, where he created a mentorship and internship program for project and program managers. He has also led technology projects in the oil and gas and financial industries. He teaches beginners to ask clear questions and check what AI tells them.</p>
+<p><a href="mailto:chris@veriscopeflowsystems.com">Email Christopher a question</a><br><a href="https://www.linkedin.com/in/christopher-fowler-sr-5483a47/" target="_blank" rel="noopener">Christopher on LinkedIn</a></p></div>
+</div></section>
 
 <section class="cta"><div class="section-inner"><h2>Ready to try it with us?</h2><div class="actions"><a class="btn" href="#join">Save my free spot</a></div></div></section>
 </main>
