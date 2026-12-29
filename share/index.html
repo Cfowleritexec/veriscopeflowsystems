@@ -15,6 +15,7 @@
 <link rel="preload" href="../assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=8">
+<link rel="stylesheet" href="../assets/premium.css?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Veriscope Flow Systems">
 <meta property="og:title" content="Share a sign-up link">
@@ -29,6 +30,7 @@
 <script src="../assets/site.js" defer></script>
 <script src="../assets/workshop-date.js?v=2" defer></script>
 <script src="../assets/share.js?v=2" defer></script>
+<script src="../assets/motion.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -40,11 +42,13 @@
 </header>
 <main id="main">
 
-<section class="hero"><div class="section-inner">
-<h1>Share a sign-up link</h1>
+<section class="hero"><div class="planes" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="hero-grid share-grid"><div>
+<h1>Share a sign&#8209;up link</h1>
 <p class="lead">Pick what to share, then tap Text or Email. Your own app opens with the message ready, and you press Send.</p>
-<form class="signup narrow" id="share">
-<fieldset><legend>What are you sharing?</legend>
+</div>
+<form class="signup" id="share">
+<div class="signup-head"><h2>Your invitation</h2></div>
+<fieldset class="choices"><legend>What are you sharing?</legend>
 <label class="check"><input type="radio" name="what" value="workshop" checked><span>Free 30-minute workshop</span></label>
 <label class="check"><input type="radio" name="what" value="class"><span>Paid class, AI for Beginners (interest list)</span></label></fieldset>
 <label>Their first name (optional)<input type="text" name="person" autocomplete="off" maxlength="60"></label>
