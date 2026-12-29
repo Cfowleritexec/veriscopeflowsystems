@@ -30,7 +30,7 @@
   root.classList.add('motion');
 
   // Pieces below the first screen rise into place once, neighbours one after another.
-  var pieces = document.querySelectorAll('main section:not(.hero) :is(h2,.lead,.card,.path,.price,.photo,.pull,.cost,.pain li,.sheets li,.answers li,.call li,.steps li,.check-list,.signup,.notice,.talks li,.faq,.phone,.story,.seat,.next-steps li), .fork svg');
+  var pieces = document.querySelectorAll('main section:not(.hero) :is(h2,.lead,.card,.path,.price,.photo,.pull,.cost,.portrait,.pain li,.sheets li,.answers li,.call li,.steps li,.check-list,.signup,.notice,.talks li,.faq,.phone,.story,.seat,.next-steps li), .fork svg');
   var rise = new IntersectionObserver(function (list) {
     list.forEach(function (e) {
       if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
@@ -52,7 +52,7 @@
   });
 
   // The hero's planes drift at different speeds, which gives the depth.
-  var planes = document.querySelector('.planes');
+  var planes = document.querySelector('.hero .planes');
   var queued = false;
   function drift() {
     queued = false;
@@ -81,28 +81,29 @@
     list.forEach(function (e) { near[e.isIntersecting ? 'add' : 'delete'](e.target); });
     queue();
   }, { rootMargin: '80px' });
-  document.querySelectorAll('.photo,.phone,.cost,.cta').forEach(function (el) { layered.observe(el); });
+  document.querySelectorAll('.photo,.phone,.cost,.cta,.rich').forEach(function (el) { layered.observe(el); });
 
-  // With a mouse, the hero's planes lean a little as the pointer moves.
-  var hero = document.querySelector('.hero');
-  if (planes && hero && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  // With a mouse, the slanted planes lean a little as the pointer moves over their section.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll('.planes').forEach(function (set) {
     var aim = 0, lean = 0, leaning = false;
     var ease = function () {
       lean += (aim - lean) * 0.07;
-      planes.style.setProperty('--lean', lean.toFixed(3));
+      set.style.setProperty('--lean', lean.toFixed(3));
       leaning = Math.abs(aim - lean) > 0.004;
       if (leaning) requestAnimationFrame(ease);
     };
-    hero.addEventListener('pointermove', function (e) {
+    set.parentElement.addEventListener('pointermove', function (e) {
       aim = e.clientX / window.innerWidth * 2 - 1;
       if (!leaning) { leaning = true; requestAnimationFrame(ease); }
     }, { passive: true });
-  }
+  });
 
   // The lines to proceed, correct course and stop keep moving for as long as they are on screen.
   document.querySelectorAll('.fork').forEach(function (el) {
     new IntersectionObserver(function (list) {
-      el.classList.toggle('live', list[list.length - 1].isIntersecting);
+      var seen = list[list.length - 1].isIntersecting, art = el.querySelector('svg');
+      el.classList.toggle('live', seen);
+      art[seen ? 'unpauseAnimations' : 'pauseAnimations']();
     }).observe(el);
   });
 })();
