@@ -279,9 +279,13 @@ a.card:hover .go{text-decoration:underline}
 .steps-banner strong{font-size:calc(var(--intro) + 3px)}
 
 /* Education pages: larger text and buttons at every screen size, and the short story */
-.large-text{--text:18px;--small:17px;--intro:20px}
+.large-text{--text:18px;--small:18px;--intro:20px}
+.phone-only{display:none}
 .large-text .btn,.large-text .mobile-nav summary{min-height:48px}
 .large-text .notice .actions{margin-top:16px}
 .story{display:grid;gap:14px;max-width:68ch;margin-top:16px}
 .story-label{margin-top:14px;color:var(--blue)}
+.large-text .nav-links{gap:clamp(12px,calc(1.5*var(--vw)),32px)}
+@media(max-width:1250px){.wide-only{display:none}.phone-only{display:inline}}
 @media(max-width:380px){.large-text .site-header .btn.small,.large-text .mobile-nav summary{padding-inline:6px;font-size:16px}}
+@media(max-width:340px){.large-text .site-logo{width:78px}}
