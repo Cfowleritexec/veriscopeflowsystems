@@ -353,6 +353,11 @@ a.card:hover{transform:translateY(-5px)}
 @keyframes float{50%{translate:0 -10px}}
 .motion .float{animation:float 7s ease-in-out infinite}
 .motion .float.late{animation-delay:-3.5s}
+/* The story is for reading, so its page floats slower while the sheet behind it moves more */
+.motion .story.float{animation-duration:10s}
+.motion .story.float::before{animation:float 8s ease-in-out -4s infinite}
+.planes.twin.right{left:auto;right:max(calc(-4*var(--vw)),calc(50% - 760px))}
+@media(max-width:760px){.planes.twin.right{top:auto;bottom:-2%;right:0}}
 
 /* The two steps, joined as one path */
 .steps-banner{border:0;background:#0c1b33}
