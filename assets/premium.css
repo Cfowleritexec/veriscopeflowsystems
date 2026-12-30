@@ -353,9 +353,24 @@ a.card:hover{transform:translateY(-5px)}
 @keyframes float{50%{translate:0 -10px}}
 .motion .float{animation:float 7s ease-in-out infinite}
 .motion .float.late{animation-delay:-3.5s}
-/* The story is for reading, so its page floats slower while the sheet behind it moves more */
-.motion .story.float{animation-duration:10s}
-.motion .story.float::before{animation:float 8s ease-in-out -4s infinite}
+/* Class and workshop pages: wider floating with a slight tilt and sideways drift. The story turns less, so it stays readable. */
+@keyframes roam{25%{translate:7px -13px;rotate:.9deg}50%{translate:0 -26px;rotate:0deg}75%{translate:-7px -13px;rotate:-.9deg}}
+@keyframes roam-soft{25%{translate:4px -9px;rotate:.3deg}50%{translate:0 -18px;rotate:0deg}75%{translate:-4px -9px;rotate:-.3deg}}
+@keyframes sheet{25%{translate:9px 4px;rotate:1.6deg}75%{translate:-9px -10px;rotate:-1.6deg}}
+@keyframes sweep{50%{translate:26px -46px}}
+.motion .lively .float{animation:roam 6s ease-in-out infinite}
+.motion .lively .float.late{animation:roam-soft 5.5s ease-in-out -2.7s infinite}
+.motion .lively .story.float{animation:roam-soft 7.5s ease-in-out infinite}
+.motion .lively .story.float::before{animation:sheet 6s ease-in-out infinite}
+.motion .lively .planes i{animation-name:sweep;animation-duration:8s}
+.motion .lively .planes i:nth-child(2){animation-duration:10s}
+.motion .lively .planes i:nth-child(3){animation-duration:7s}
+.motion .lively .planes i:nth-child(4){animation-duration:6s}
+.motion .lively .float:not(.wait,.arrive){transition:transform .45s var(--ease)}
+.motion .lively .float.held{z-index:3;transform:perspective(900px) translateY(-14px) rotateX(var(--tip,0deg)) rotateY(var(--turn,0deg)) scale(1.07)}
+.motion .lively .story.float.held{transform:perspective(1400px) translateY(-8px) rotateX(var(--tip,0deg)) rotateY(var(--turn,0deg)) scale(1.025)}
+.lively .hero .founder-caption{margin-top:-42px}
+.lively .ticket{margin-top:42px}
 .planes.twin.right{left:auto;right:max(calc(-4*var(--vw)),calc(50% - 760px))}
 @media(max-width:760px){.planes.twin.right{top:auto;bottom:-2%;right:0}}
 

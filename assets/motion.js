@@ -98,6 +98,20 @@
     }, { passive: true });
   });
 
+  // On the class and workshop pages, a floating piece lifts, grows and tilts toward the mouse.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll('.lively .float').forEach(function (el) {
+    var most = el.matches('.story') ? 4 : 13;
+    el.addEventListener('pointermove', function (e) {
+      var box = el.getBoundingClientRect();
+      var across = Math.min(1, Math.max(-1, (e.clientX - box.left) / box.width * 2 - 1));
+      var down = Math.min(1, Math.max(-1, (e.clientY - box.top) / box.height * 2 - 1));
+      el.style.setProperty('--turn', (across * most).toFixed(1) + 'deg');
+      el.style.setProperty('--tip', (-down * most).toFixed(1) + 'deg');
+      el.classList.add('held');
+    }, { passive: true });
+    el.addEventListener('pointerleave', function () { el.classList.remove('held'); });
+  });
+
   // The lines to proceed, correct course and stop keep moving for as long as they are on screen.
   document.querySelectorAll('.fork').forEach(function (el) {
     new IntersectionObserver(function (list) {
