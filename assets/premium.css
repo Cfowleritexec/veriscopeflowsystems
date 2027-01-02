@@ -456,6 +456,7 @@ figure.scene figcaption{margin-top:40px;color:var(--muted);text-align:center}
 .seat h2 b{display:block;font-size:clamp(54px,calc(5.6*var(--vw)),78px);line-height:1}
 .seat .facts dt{color:#1f5290}
 .seat p{color:#3d4e66}
+.seat a:not(.btn){color:#1f5290}
 .seat .btn{margin-top:26px;background:linear-gradient(180deg,#23476f,#142c4b);border-color:#142c4b;color:#fff}
 .price-grid h3{font-size:28px}
 .join-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(32px,calc(6*var(--vw)),88px);align-items:start}
