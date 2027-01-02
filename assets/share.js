@@ -18,7 +18,7 @@
     class: {
       subject: 'AI for Beginners, a small live class',
       url: 'https://veriscopeflowsystems.com/education/#join',
-      text: 'I’m teaching AI for Beginners, a live 90-minute Zoom class for people who have never used AI. It’s Wednesday, January 20, 2027, at 6:30 p.m. Pacific, with 5 seats at $98.70 each. The interest list is free, and there’s no obligation. Would you like the details?'
+      text: 'I’m teaching AI for Beginners, a live 90-minute Zoom class for people who have never used AI. It’s Wednesday, January 20, 2027, at 6:30 p.m. Pacific, with 10 seats at $98.70 each. The interest list is free, and there’s no obligation. Would you like the details?'
     }
   };
   function item() { return items[form.what.value]; }
